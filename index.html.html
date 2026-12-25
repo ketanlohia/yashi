@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Scrapbook 💙</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@600;700&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .font-dancing { font-family: 'Dancing Script', cursive; }
+    .font-caveat { font-family: 'Caveat', cursive; }
+    .font-fredoka { font-family: 'Fredoka', sans-serif; }
+
+    /* Ransom letters on cover */
+    .ransom-letter {
+      display: inline-block;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      padding: 4px 10px;
+      margin: 2px;
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      line-height: 1;
+    }
+
+    /* Scallop photo frame */
+    .scallop-frame {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 16px;
+      box-shadow: 0 14px 30px rgba(15, 41, 66, 0.25);
+      border: 4px dotted #93c5fd;
+    }
+
+    /* Torn paper letter */
+    .torn-paper {
+      background: #fffdf5;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+    }
+
+    /* Cloud buttons */
+    .cloud-btn {
+      background: #bfdbfe;
+      color: #0f2942;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      padding: 12px 32px;
+      border-radius: 9999px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 8px 20px rgba(30, 58, 95, 0.22);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+    }
+    .cloud-btn:hover {
+      transform: scale(1.06);
+      background: #93c5fd;
+    }
+
+    /* Ribbon label for gifts */
+    .ribbon-label {
+      display: inline-block;
+      background: #bfdbfe;
+      color: #1e3a5f;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.65rem;
+      font-weight: 700;
+      padding: 4px 28px;
+      border-radius: 6px;
+      box-shadow: 0 6px 14px rgba(30, 58, 95, 0.16);
+      border: 2px solid #ffffff;
+    }
+
+    /* Washi tape */
+    .washi-tape {
+      background: repeating-linear-gradient(
+        180deg,
+        #1e3a5f 0px,
+        #1e3a5f 14px,
+        #60a5fa 14px,
+        #60a5fa 18px
+      );
+      opacity: 0.85;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Book spine shadow */
+    .book-spine {
+      background: linear-gradient(90deg, transparent, rgba(0,0,0,0.12), transparent);
+    }
+
+    /* Candle flame & smoke */
+    .flame {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 18px;
+      background: radial-gradient(circle at 50% 70%, #fff 10%, #fde047 45%, #f97316 85%);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 0 0 12px #fbbf24;
+      animation: flicker 0.18s infinite alternate;
+      transition: opacity 0.25s ease;
+    }
+    .flame.out {
+      opacity: 0;
+      animation: none;
+    }
+    .smoke-puff {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      background: rgba(148, 163, 184, 0.65);
+      border-radius: 50%;
+      transform: translateX(-50%) scale(0);
+      opacity: 0;
+    }
+    .smoke-puff.rising {
+      animation: smokeRise 1s ease-out forwards;
+    }
+    .smoke-puff.rising-loop {
+      animation: smokeRise 2.2s ease-out infinite;
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      to { transform: translateX(-50%) scale(1.08) rotate(2deg); }
+    }
+    @keyframes smokeRise {
+      0% { transform: translateX(-50%) translateY(0) scale(0.4); opacity: 0.7; }
+      100% { transform: translateX(-30%) translateY(-48px) scale(1.8); opacity: 0; }
+    }
+
+    /* Fun animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-6px) rotate(1deg); }
+    }
+    @keyframes dance {
+      0%, 100% { transform: rotate(-4deg) translateY(0); }
+      50% { transform: rotate(4deg) translateY(-5px); }
+    }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .animate-bob { animation: bob 2.6s ease-in-out infinite; }
+    .animate-dance { animation: dance 1.4s ease-in-out infinite; }
+    .animate-dance-delay { animation: dance 1.4s ease-in-out 0.3s infinite; }
+
+    /* Cream Polka-Dot Background */
+    .bg-polka {
+      background-color: #fdfbf2;
+      background-image: radial-gradient(#89b7ea 4.5px, transparent 5px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    /* Baby-Blue Gingham Pattern */
+    .bg-gingham {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(90deg, rgba(125, 174, 224, 0.55) 50%, transparent 50%),
+        linear-gradient(rgba(125, 174, 224, 0.55) 50%, transparent 50%);
+      background-size: 24px 24px;
+    }
+
+    /* Vertical Blue & White Stripes (Cover Left) */
+    .bg-stripes {
+      background: repeating-linear-gradient(
+        90deg,
+        #9BC1E6 0px,
+        #9BC1E6 14px,
+        #fdfbf2 14px,
+        #fdfbf2 28px
+      );
+    }
+
+    /* Torn corner gingham patches */
+    .gingham-corner-tl {
+      clip-path: polygon(0 0, 100% 0, 82% 18%, 68% 32%, 52% 45%, 35% 60%, 20% 78%, 0 92%);
+    }
+    .gingham-corner-br {
+      clip-path: polygon(100% 100%, 0 100%, 15% 75%, 32% 62%, 48% 48%, 65% 30%, 84% 16%, 100% 5%);
+    }
+    .gingham-corner-bl {
+      clip-path: polygon(0 100%, 0 10%, 18% 28%, 35% 48%, 55% 68%, 78% 85%, 100% 100%);
+    }
+
+    /* Slide Card & Strict Display Engine (Zero Blank Pages) */
+    .slide-stage {
+      width: 100%;
+      max-width: 1040px;
+      min-height: 590px;
+      border-radius: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), 0 0 0 6px rgba(255, 255, 255, 0.14);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 768px) {
+      .slide-stage {
+        min-height: 75vh;
+        border-radius: 22px;
+      }
+    }
+
+    .slide {
+      display: none !important;
+      width: 100%;
+      min-height: 590px;
+      flex: 1;
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+      animation: slideFadeIn 0.35s ease;
+    }
+
+    .slide.active {
+      display: flex !important;
+    }
+
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .photo-slot {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!--
+    ===========================================================================
+    HARDCODED PHOTO FILENAME MAPPING (Place these files next to index.html on Netlify)
+    1. Cover / Front Slide:
+       - nnnnnnnnnn.jpeg  (black denim jacket)
+    2. Gift 1 (Love Letter):
+       - Photo 1: WhatsApp Image 2026-12-25 at 6.19.37 PM.jpeg  (childhood photo in red top/T-shirt)
+       - Photo 2: n.jpeg  (pink kurta)
+    3. Gift 2 (Flowers Filmstrip):
+       - Photo 1: WhatsApp Image 2026-12-25 at 8.43.13 PM.jpeg  (childhood photo in blue/dark shirt by cake)
+       - Photo 2: nnnnn.jpeg  (joined hands / namaste)
+       - Photo 3: WhatsApp Image 2026-12-25 at 6.19.51 PM.jpeg  (in water)
+    4. Gift 3 (Scrapbook Journal):
+       - Photo 1: mm.jpeg  (mirror selfie in black Jordan tee)
+       - Photo 2: WhatsApp Image 2026-12-25 at 8.43.12 PM.jpeg  (standing outdoors in white shirt & black jeans)
+    ===========================================================================
+  -->
+
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Main Slide Stage -->
+  <main class="slide-stage bg-polka">
+
+    <!-- =========================================================
+         SLIDE 1: COVER (HAPPY BIRTHDAY)
+    ========================================================== -->
+    <section id="slide-cover" class="slide active flex-col md:flex-row">
+      <!-- Left Striped Side -->
+      <div class="w-full md:w-[46%] bg-stripes relative flex items-center justify-center p-6 sm:p-8 min-h-[290px]">
+        <div class="absolute top-3 left-3 text-4xl sm:text-5xl drop-shadow animate-float" style="color:#2B5080;">★</div>
+        <div class="absolute top-12 left-10 text-2xl sm:text-3xl drop-shadow animate-float" style="color:#4A7FB5; animation-delay:0.8s;">★</div>
+
+        <!-- Scalloped Photo Frame -->
+        <div class="scallop-frame w-56 sm:w-64 h-64 sm:h-72 rotate-[-1.5deg] relative z-10">
+          <div class="absolute -top-4 -right-3 z-20 flex gap-1 rotate-[6deg]">
+            <span class="bg-white text-slate-900 font-fredoka font-bold text-sm sm:text-base px-2 py-0.5 shadow border border-slate-300">MY</span>
+            <span class="bg-slate-800 text-white font-fredoka font-bold text-sm sm:text-base px-2 py-0.5 shadow border border-white">BOY</span>
+          </div>
+
+          <div class="photo-slot w-full h-full rounded bg-slate-100">
+            <img
+              src="nnnnnnnnnn.jpeg"
+              alt="Cover Photo - Black Denim Jacket"
+              onerror="this.onerror=null;this.src='https://placehold.co/400x480/dbeafe/1e3a5f?text=nnnnnnnnnn.jpeg';"
+            />
+          </div>
+
+          <div class="absolute -bottom-5 -right-5 text-4xl drop-shadow-md rotate-[-10deg] select-none">📷</div>
+        </div>
+      </div>
+
+      <!-- Right Polka-Dot Side -->
+      <div class="w-full md:w-[54%] bg-polka relative flex flex-col items-center justify-center p-6 sm:p-10 min-h-[260px]">
+        <div class="absolute bottom-0 right-0 w-44 h-36 bg-gingham gingham-corner-br pointer-events-none"></div>
+        <div class="absolute top-0 left-4 text-3xl sm:text-4xl opacity-80 select-none">🎊</div>
+        <div class="absolute top-0 right-6 text-3xl sm:text-4xl opacity-80 select-none">🎉</div>
+
+        <div class="relative z-10 text-center flex flex-col items-center gap-3">
+          <div class="flex flex-wrap justify-center items-center">
+            <span class="text-amber-400 text-3xl mr-1 drop-shadow">★</span>
+            <span class="ransom-letter bg-[#1D4ED8] text-white text-3xl sm:text-5xl -rotate-3">H</span>
+            <span class="ransom-letter bg-[#fdfbf2] text-slate-900 text-3xl sm:text-5xl rotate-2">A</span>
+            <span class="ransom-letter bg-[#3B82F6] text-white text-3xl sm:text-5xl -rotate-2">P</span>
+            <span class="ransom-letter bg-[#DBEAFE] text-[#1E3A5F] text-3xl sm:text-5xl rotate-3">P</span>
+            <span class="ransom-letter bg-[#E2E8F0] text-slate-900 text-3xl sm:text-5xl -rotate-1">Y</span>
+            <span class="text-amber-400 text-3xl ml-1 drop-shadow">★</span>
+          </div>
+          <div class="flex flex-wrap justify-center items-center">
+            <span class="ransom-letter bg-[#0F172A] text-white text-3xl sm:text-5xl rotate-2">B</span>
+            <span class="ransom-letter bg-[#2563EB] text-white text-3xl sm:text-5xl -rotate-3">I</span>
+            <span class="ransom-letter bg-[#FEF3C7] text-slate-900 text-3xl sm:text-5xl rotate-1">R</span>
+            <span class="ransom-letter bg-[#60A5FA] text-white text-3xl sm:text-5xl -rotate-2">T</span>
+            <span class="ransom-letter bg-[#DC2626] text-white text-3xl sm:text-5xl rotate-2">H</span>
+            <span class="ransom-letter bg-[#F8FAFC] text-slate-900 text-3xl sm:text-5xl -rotate-1">D</span>
+            <span class="ransom-letter bg-[#1E3A8A] text-white text-3xl sm:text-5xl rotate-3">A</span>
+            <span class="ransom-letter bg-[#38BDF8] text-white text-3xl sm:text-5xl -rotate-2">Y</span>
+          </div>
+
+          <p class="font-caveat text-2xl sm:text-3xl text-[#1E3A5F] mt-2">
+            A little scrapbook made just for you 💙
+          </p>
+
+          <button onclick="showSlide('slide-candles')" class="mt-4 bg-[#1E3A5F] hover:bg-[#152a45] text-white font-fredoka px-6 py-2.5 rounded-full shadow-lg transition transform hover:scale-105 text-sm sm:text-base">
+            Open Scrapbook →
+          </button>
+        </div>
+
+        <!-- Party Raccoon SVG Sticker -->
+        <div class="absolute bottom-3 right-4 z-10 animate-dance select-none w-20 h-20">
+          <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+            <polygon points="48,30 60,4 74,30" fill="#3b82f6" stroke="#fff" stroke-width="2"/>
+            <circle cx="60" cy="5" r="4" fill="#fbbf24"/>
+            <circle cx="38" cy="48" r="11" fill="#64748b"/>
+            <circle cx="82" cy="48" r="11" fill="#64748b"/>
+            <ellipse cx="60" cy="64" rx="28" ry="24" fill="#94a3b8"/>
+            <ellipse cx="49" cy="61" rx="9" ry="7" fill="#1e293b"/>
+            <ellipse cx="71" cy="61" rx="9" ry="7" fill="#1e293b"/>
+            <circle cx="49" cy="61" r="3" fill="#fff"/>
+            <circle cx="71" cy="61" r="3" fill="#fff"/>
+            <ellipse cx="60" cy="70" rx="5" ry="3.5" fill="#0f172a"/>
+            <ellipse cx="60" cy="98" rx="22" ry="18" fill="#64748b"/>
+            <ellipse cx="60" cy="100" rx="12" ry="12" fill="#e2e8f0"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 2: BLOW OUT THE CANDLES
+    ========================================================== -->
+    <section id="slide-candles" class="slide bg-polka flex-col items-center justify-between p-6 sm:p-10">
+      <div class="absolute bottom-0 left-0 w-36 h-40 bg-gingham gingham-corner-bl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-36 h-40 bg-gingham gingham-corner-br pointer-events-none"></div>
+
+      <div class="absolute top-2 left-4 text-4xl animate-float select-none">🎊</div>
+      <div class="absolute top-4 left-24 text-3xl animate-bob select-none">🎆</div>
+      <div class="absolute top-2 right-4 text-4xl animate-float select-none" style="animation-delay:0.5s">🎊</div>
+      <div class="absolute top-4 right-24 text-3xl animate-bob select-none" style="animation-delay:0.3s">🎆</div>
+
+      <h2 class="font-dancing text-4xl sm:text-6xl font-bold text-[#0F2942] mt-4 relative z-10 text-center">
+        Blow out the Candles !!!
+      </h2>
+
+      <div class="relative z-10 flex items-end justify-center gap-4 sm:gap-10 w-full my-auto">
+        <div class="hidden sm:flex items-end gap-1 animate-dance select-none">
+          <div class="flex flex-col items-center"><span class="text-xl -mb-2">🥳</span><span class="text-5xl">🐕</span></div>
+          <div class="flex flex-col items-center"><span class="text-lg -mb-2">🎉</span><span class="text-4xl">🐶</span></div>
+        </div>
+
+        <div id="interactive-cake" onclick="blowOutCandles()" class="cursor-pointer group flex flex-col items-center select-none transition transform hover:scale-105" title="Click to blow out the candles!">
+          <div class="flex items-end justify-center gap-3 sm:gap-4 mb-[-4px] z-10">
+            <div class="candle relative w-3 h-12 bg-gradient-to-b from-orange-300 to-orange-500 rounded-t-sm"><div class="flame"></div><div class="smoke-puff"></div></div>
+            <div class="candle relative w-3 h-14 bg-gradient-to-b from-sky-300 to-sky-500 rounded-t-sm"><div class="flame"></div><div class="smoke-puff"></div></div>
+            <div class="candle relative w-3 h-16 bg-gradient-to-b from-yellow-200 to-amber-400 rounded-t-sm"><div class="flame"></div><div class="smoke-puff"></div></div>
+            <div class="candle relative w-3 h-14 bg-gradient-to-b from-rose-300 to-rose-500 rounded-t-sm"><div class="flame"></div><div class="smoke-puff"></div></div>
+            <div class="candle relative w-3 h-16 bg-gradient-to-b from-blue-300 to-blue-500 rounded-t-sm"><div class="flame"></div><div class="smoke-puff"></div></div>
+            <div class="candle relative w-3 h-13 bg-gradient-to-b from-amber-300 to-orange-400 rounded-t-sm"><div class="flame"></div><div class="smoke-puff"></div></div>
+            <div class="candle relative w-3 h-12 bg-gradient-to-b from-teal-300 to-teal-500 rounded-t-sm"><div class="flame"></div><div class="smoke-puff"></div></div>
+          </div>
+          <div class="w-52 sm:w-64 h-10 bg-[#FFF8EB] rounded-t-3xl border-b-4 border-pink-200 relative shadow-inner flex items-center justify-around px-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
+          </div>
+          <div class="w-52 sm:w-64 h-24 sm:h-28 bg-gradient-to-b from-[#FFF3D6] to-[#F5DEB3] border-x-4 border-b-4 border-[#E8C99B] relative shadow-lg flex items-center justify-center">
+            <span class="text-2xl tracking-widest opacity-80">✦ ⋆ ✦</span>
+          </div>
+          <div class="w-64 sm:w-76 h-5 bg-white rounded-full shadow-md border-2 border-slate-200 -mt-1"></div>
+        </div>
+
+        <div class="hidden sm:flex items-end gap-1 animate-dance-delay select-none">
+          <div class="flex flex-col items-center"><span class="text-lg -mb-2">🎉</span><span class="text-4xl">🐩</span></div>
+          <div class="flex flex-col items-center"><span class="text-xl -mb-2">🥳</span><span class="text-5xl">🐕</span></div>
+        </div>
+      </div>
+
+      <p class="font-dancing text-2xl sm:text-3xl text-[#1E3A5F] mb-6 relative z-10 animate-pulse">
+        Click on the cake ✨
+      </p>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 3: YAY!! HAPPY BIRTHDAYYY
+    ========================================================== -->
+    <section id="slide-yay" class="slide bg-polka flex-col items-center justify-between p-6 sm:p-10">
+      <div class="absolute bottom-0 left-0 w-36 h-40 bg-gingham gingham-corner-bl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-36 h-40 bg-gingham gingham-corner-br pointer-events-none"></div>
+
+      <div class="absolute top-2 left-4 text-4xl animate-float select-none">🎊</div>
+      <div class="absolute top-2 right-4 text-4xl animate-float select-none">🎉</div>
+
+      <h2 class="font-dancing text-4xl sm:text-6xl font-bold text-[#0F2942] mt-4 relative z-10 text-center">
+        Yay!! Happy Birthdayyy
+      </h2>
+
+      <div class="relative z-10 flex items-end justify-center gap-6 sm:gap-10 w-full my-auto">
+        <div class="hidden sm:flex items-end gap-1 animate-dance select-none">
+          <span class="text-5xl">🐕</span><span class="text-4xl">🐶</span>
+        </div>
+
+        <div class="flex flex-col items-center select-none">
+          <div class="flex items-end justify-center gap-3 sm:gap-4 mb-[-4px] z-10">
+            <div class="relative w-3 h-12 bg-gradient-to-b from-orange-300 to-orange-500 rounded-t-sm"><div class="smoke-puff rising-loop"></div></div>
+            <div class="relative w-3 h-14 bg-gradient-to-b from-sky-300 to-sky-500 rounded-t-sm"><div class="smoke-puff rising-loop" style="animation-delay:0.4s"></div></div>
+            <div class="relative w-3 h-16 bg-gradient-to-b from-yellow-200 to-amber-400 rounded-t-sm"><div class="smoke-puff rising-loop" style="animation-delay:0.2s"></div></div>
+            <div class="relative w-3 h-14 bg-gradient-to-b from-rose-300 to-rose-500 rounded-t-sm"><div class="smoke-puff rising-loop" style="animation-delay:0.6s"></div></div>
+            <div class="relative w-3 h-16 bg-gradient-to-b from-blue-300 to-blue-500 rounded-t-sm"><div class="smoke-puff rising-loop" style="animation-delay:0.1s"></div></div>
+            <div class="relative w-3 h-13 bg-gradient-to-b from-amber-300 to-orange-400 rounded-t-sm"><div class="smoke-puff rising-loop" style="animation-delay:0.5s"></div></div>
+            <div class="relative w-3 h-12 bg-gradient-to-b from-teal-300 to-teal-500 rounded-t-sm"><div class="smoke-puff rising-loop" style="animation-delay:0.3s"></div></div>
+          </div>
+          <div class="w-52 sm:w-64 h-10 bg-[#FFF8EB] rounded-t-3xl border-b-4 border-pink-200 shadow-inner flex items-center justify-around px-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          </div>
+          <div class="w-52 sm:w-64 h-24 sm:h-28 bg-gradient-to-b from-[#FFF3D6] to-[#F5DEB3] border-x-4 border-b-4 border-[#E8C99B] shadow-lg flex items-center justify-center">
+            <span class="text-2xl tracking-widest opacity-80">🎉 WISH MADE 🎉</span>
+          </div>
+          <div class="w-64 sm:w-76 h-5 bg-white rounded-full shadow-md border-2 border-slate-200 -mt-1"></div>
+        </div>
+
+        <div class="hidden sm:flex items-end gap-1 animate-dance-delay select-none">
+          <span class="text-4xl">🐩</span><span class="text-5xl">🐕</span>
+        </div>
+      </div>
+
+      <button onclick="showSlide('slide-accept')" class="cloud-btn mb-8 relative z-10 text-lg">
+        Accept your gifts? →
+      </button>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 4: ACCEPT YOUR GIFTS?
+    ========================================================== -->
+    <section id="slide-accept" class="slide bg-polka flex-col items-center justify-between p-6 sm:p-10">
+      <div class="absolute top-0 left-0 w-44 h-36 bg-gingham gingham-corner-tl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-44 h-36 bg-gingham gingham-corner-br pointer-events-none"></div>
+
+      <div class="washi-tape absolute left-4 top-1/3 w-5 h-56 rotate-[10deg] rounded-sm pointer-events-none"></div>
+      <div class="washi-tape absolute right-4 top-1/4 w-5 h-56 rotate-[10deg] rounded-sm pointer-events-none"></div>
+
+      <div class="absolute top-4 left-12 text-5xl animate-float select-none drop-shadow">🪩</div>
+      <div class="absolute top-2 right-14 text-6xl animate-float select-none drop-shadow" style="animation-delay:0.7s">🪩</div>
+
+      <h2 class="font-dancing text-4xl sm:text-6xl font-bold text-[#0F2942] mt-4 relative z-10 text-center">
+        Accept your gifts?
+      </h2>
+
+      <!-- Cute Orange Kitten SVG -->
+      <div class="relative z-10 flex flex-col items-center my-auto animate-bob select-none">
+        <div class="relative flex items-center justify-center">
+          <svg viewBox="0 0 180 180" class="w-44 h-44 sm:w-52 sm:h-52 drop-shadow-lg">
+            <polygon points="75,38 90,8 108,38" fill="#60a5fa" stroke="#fff" stroke-width="2"/>
+            <circle cx="90" cy="8" r="5" fill="#fde047"/>
+            <polygon points="55,62 46,30 78,48" fill="#f59e0b"/>
+            <polygon points="125,62 134,30 102,48" fill="#f59e0b"/>
+            <ellipse cx="90" cy="82" rx="40" ry="34" fill="#fbbf24"/>
+            <circle cx="75" cy="78" r="5.5" fill="#1e293b"/>
+            <circle cx="105" cy="78" r="5.5" fill="#1e293b"/>
+            <circle cx="73.5" cy="76" r="2" fill="#fff"/>
+            <circle cx="103.5" cy="76" r="2" fill="#fff"/>
+            <ellipse cx="64" cy="89" rx="7" ry="4" fill="#fda4af" opacity="0.8"/>
+            <ellipse cx="116" cy="89" rx="7" ry="4" fill="#fda4af" opacity="0.8"/>
+            <polygon points="90,85 86,90 94,90" fill="#fb7185"/>
+            <path d="M84,94 Q90,99 96,94" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="90" cy="134" rx="30" ry="32" fill="#f59e0b"/>
+            <ellipse cx="90" cy="136" rx="18" ry="20" fill="#fef3c7"/>
+            <line x1="122" y1="125" x2="142" y2="85" stroke="#1e3a5f" stroke-width="1.5"/>
+            <ellipse cx="145" cy="68" rx="18" ry="21" fill="#38bdf8" stroke="#fff" stroke-width="2"/>
+            <rect x="34" y="122" width="28" height="24" rx="4" fill="#60a5fa" stroke="#fff" stroke-width="2"/>
+            <rect x="46" y="122" width="4" height="24" fill="#fde047"/>
+            <rect x="34" y="132" width="28" height="4" fill="#fde047"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center gap-12 sm:gap-24 mb-8 relative z-10">
+        <button onclick="showSlide('slide-gifts')" class="cloud-btn text-xl sm:text-2xl">YES</button>
+        <button onclick="showSlide('slide-tryagain')" class="cloud-btn text-xl sm:text-2xl">NO</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 5: PLEASE TRY AGAIN
+    ========================================================== -->
+    <section id="slide-tryagain" class="slide bg-polka flex-col items-center justify-between p-6 sm:p-10">
+      <div class="absolute top-0 left-0 w-44 h-36 bg-gingham gingham-corner-tl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-44 h-36 bg-gingham gingham-corner-br pointer-events-none"></div>
+
+      <div class="washi-tape absolute left-4 top-1/3 w-5 h-56 rotate-[10deg] rounded-sm pointer-events-none"></div>
+      <div class="washi-tape absolute right-4 top-1/4 w-5 h-56 rotate-[10deg] rounded-sm pointer-events-none"></div>
+
+      <div class="absolute top-4 left-12 text-5xl animate-float select-none drop-shadow">🪩</div>
+      <div class="absolute top-2 right-14 text-6xl animate-float select-none drop-shadow">🪩</div>
+
+      <h2 class="font-dancing text-4xl sm:text-6xl font-bold text-[#0F2942] mt-4 relative z-10 text-center">
+        Please try again
+      </h2>
+
+      <!-- Sad Cute Kitten SVG -->
+      <div class="relative z-10 flex flex-col items-center my-auto select-none">
+        <svg viewBox="0 0 180 180" class="w-44 h-44 sm:w-52 sm:h-52 drop-shadow-lg">
+          <polygon points="55,62 46,32 78,48" fill="#f59e0b"/>
+          <polygon points="125,62 134,32 102,48" fill="#f59e0b"/>
+          <ellipse cx="90" cy="82" rx="40" ry="34" fill="#fbbf24"/>
+          <circle cx="75" cy="80" r="6" fill="#1e293b"/>
+          <circle cx="105" cy="80" r="6" fill="#1e293b"/>
+          <circle cx="73" cy="78" r="2.5" fill="#fff"/>
+          <circle cx="103" cy="78" r="2.5" fill="#fff"/>
+          <ellipse cx="75" cy="90" rx="2.5" ry="4" fill="#38bdf8"/>
+          <ellipse cx="105" cy="90" rx="2.5" ry="4" fill="#38bdf8"/>
+          <polygon points="90,87 86,91 94,91" fill="#fb7185"/>
+          <path d="M84,99 Q90,94 96,99" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="90" cy="134" rx="30" ry="32" fill="#f59e0b"/>
+          <ellipse cx="90" cy="136" rx="18" ry="20" fill="#fef3c7"/>
+        </svg>
+      </div>
+
+      <button onclick="showSlide('slide-accept')" class="cloud-btn mb-8 relative z-10 text-xl sm:text-2xl">
+        OKAY
+      </button>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 6: YAY! CHOOSE YOUR GIFT
+    ========================================================== -->
+    <section id="slide-gifts" class="slide bg-polka flex-col items-center justify-center p-6 sm:p-10">
+      <div class="flex items-center justify-center gap-3 mb-10 relative z-10">
+        <span class="text-4xl -rotate-12 select-none">🍸</span>
+        <h2 class="font-dancing text-4xl sm:text-6xl font-bold text-[#0F2942] text-center">
+          Yay! Choose your gift
+        </h2>
+        <span class="text-3xl rotate-12 select-none">💙</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-12 w-full max-w-3xl relative z-10">
+        <!-- Gift 1: Blue Envelope -->
+        <button onclick="showSlide('slide-gift1')" class="group flex flex-col items-center gap-4 focus:outline-none">
+          <div class="w-32 h-28 flex items-center justify-center text-7xl sm:text-8xl transition transform group-hover:scale-115 group-hover:-rotate-6 drop-shadow-md">
+            💌
+          </div>
+          <span class="ribbon-label">Gift 1</span>
+        </button>
+
+        <!-- Gift 2: Blue Tulip/Hydrangea Bouquet -->
+        <button onclick="showSlide('slide-gift2')" class="group flex flex-col items-center gap-4 focus:outline-none">
+          <div class="w-32 h-28 flex items-center justify-center text-7xl sm:text-8xl transition transform group-hover:scale-115 group-hover:rotate-6 drop-shadow-md">
+            💐
+          </div>
+          <span class="ribbon-label">Gift 2</span>
+        </button>
+
+        <!-- Gift 3: Stacked Blue Gift Boxes -->
+        <button onclick="showSlide('slide-gift3')" class="group flex flex-col items-center gap-4 focus:outline-none">
+          <div class="w-32 h-28 flex items-center justify-center text-7xl sm:text-8xl transition transform group-hover:scale-115 group-hover:-rotate-3 drop-shadow-md">
+            🎁
+          </div>
+          <span class="ribbon-label">Gift 3</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 7: GIFT 1 — LOVE LETTER
+    ========================================================== -->
+    <section id="slide-gift1" class="slide bg-polka p-5 sm:p-8 flex-col md:flex-row items-center justify-center gap-6 relative">
+      <div class="absolute top-0 left-0 w-36 h-36 bg-gingham gingham-corner-tl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-36 h-36 bg-gingham gingham-corner-br pointer-events-none"></div>
+
+      <button onclick="showSlide('slide-gifts')" class="absolute top-3 left-3 z-30 bg-white/90 hover:bg-white text-[#1E3A5F] font-fredoka text-xs sm:text-sm px-3.5 py-1.5 rounded-full shadow">
+        ← Back to Gifts
+      </button>
+
+      <!-- Left: Torn Letter Paper -->
+      <div class="w-full md:w-[46%] relative z-10 mt-10 md:mt-0">
+        <div class="w-16 h-6 bg-[#1E3A5F] rounded-t-md mx-auto -mb-2 relative z-20 shadow"></div>
+        <div class="torn-paper p-5 sm:p-6 border border-slate-200 max-h-[420px] overflow-y-auto">
+          <div class="font-dancing text-lg sm:text-xl leading-relaxed text-[#1E3A5F] text-center whitespace-pre-line">Happy Birthday, my loveee! ❤️🥹 First of all, I just want to say how lucky I feel to have you in my life. Kabhi kabhi sochti hoon ki it's actually crazy how everything started. I randomly came across your Instagram ID in my suggestions, sent you a request, and then you texted me… and who knew that one random request would turn into something so special? Since 13th September, we've come such a long way, and honestly, I'm so glad that I sent that request. You have become such an important part of my life, and even though we're miles apart, you never feel that far from my heart. I wish I could be there with you tomorrow, celebrate your birthday, see that beautiful smile of yours and make you feel how special you are to me. But until we meet, just remember that someone miles away is thinking about you, praying for your happiness and wishing the very best for you. I hope this new year of your life brings you endless happiness, success, peace and everything your heart wishes for. Thank you for coming into my life and making ordinary days feel special. I don't know what the future holds, but I genuinely want to make so many more beautiful memories with you. I love you so much, and I hope you have the happiest birthday ever. Happy Birthday once again, my favourite person! ❤️🧿</div>
+        </div>
+        <div class="flex justify-between items-end px-2 -mt-6 relative z-20 pointer-events-none select-none">
+          <span class="text-4xl drop-shadow">🎂</span>
+          <span class="text-4xl drop-shadow">🧸</span>
+        </div>
+      </div>
+
+      <!-- Right: Two Tilted Photo Frames -->
+      <div class="w-full md:w-[48%] relative flex flex-col items-center justify-center min-h-[280px] z-10">
+        <div class="absolute -top-6 right-2 text-5xl animate-float select-none">🪩</div>
+        <div class="absolute top-0 left-10 text-3xl -rotate-12 select-none">📷</div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div class="w-40 h-40 sm:w-44 sm:h-44 bg-white p-2.5 shadow-xl rotate-[-12deg] border-4 border-[#1E3A5F]/20">
+            <div class="photo-slot w-full h-full bg-blue-50">
+              <img
+                src="WhatsApp Image 2026-12-25 at 6.19.37 PM.jpeg"
+                alt="Childhood Photo in Red Top"
+                onerror="this.onerror=null;this.src='https://placehold.co/300x300/dbeafe/1e3a5f?text=Red+Top';"
+              />
+            </div>
+          </div>
+
+          <div class="w-40 h-40 sm:w-44 sm:h-44 bg-white p-2.5 shadow-xl rotate-[10deg] border-4 border-[#1E3A5F]/20 mt-4 sm:mt-16">
+            <div class="photo-slot w-full h-full bg-blue-50">
+              <img
+                src="n.jpeg"
+                alt="Pink Kurta Photo"
+                onerror="this.onerror=null;this.src='https://placehold.co/300x300/dbeafe/1e3a5f?text=n.jpeg';"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute bottom-0 right-2 text-5xl animate-dance select-none">🐵</div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 8: GIFT 2 — SOME FLOWERS FOR YOU!!
+    ========================================================== -->
+    <section id="slide-gift2" class="slide bg-polka p-6 sm:p-8 flex-col md:flex-row items-center justify-between gap-6 relative">
+      <div class="absolute top-0 left-0 w-40 h-36 bg-gingham gingham-corner-tl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-44 h-40 bg-gingham gingham-corner-br pointer-events-none"></div>
+      <div class="absolute bottom-6 right-10 text-6xl text-[#2B5080]/30 font-dancing select-none pointer-events-none">❦</div>
+
+      <button onclick="showSlide('slide-gifts')" class="absolute top-3 left-3 z-30 bg-white/90 hover:bg-white text-[#1E3A5F] font-fredoka text-xs sm:text-sm px-3.5 py-1.5 rounded-full shadow cursor-pointer">
+        ← Back to Gifts
+      </button>
+
+      <!-- Left: Diagonal Blue Filmstrip with 3 Hardcoded Photos -->
+      <div class="w-full md:w-[44%] flex justify-center relative z-10 mt-10 md:mt-0">
+        <div class="bg-[#2B5080] p-3 rounded-lg shadow-2xl rotate-[-7deg] flex flex-col gap-3 w-52 sm:w-56 border-x-[10px] border-dashed border-white/85 relative">
+          <div class="w-14 h-5 bg-[#0F2942] rounded-t-md mx-auto -mt-6 mb-1 shadow"></div>
+
+          <div class="photo-slot w-full h-24 sm:h-28 rounded bg-white">
+            <img
+              src="WhatsApp Image 2026-12-25 at 8.43.13 PM.jpeg"
+              alt="Childhood Photo by Cake"
+              onerror="this.onerror=null;this.src='https://placehold.co/240x160/dbeafe/1e3a5f?text=Cake+Photo';"
+            />
+          </div>
+          <div class="photo-slot w-full h-24 sm:h-28 rounded bg-white">
+            <img
+              src="nnnnn.jpeg"
+              alt="Joined Hands Photo"
+              onerror="this.onerror=null;this.src='https://placehold.co/240x160/dbeafe/1e3a5f?text=nnnnn.jpeg';"
+            />
+          </div>
+          <div class="photo-slot w-full h-24 sm:h-28 rounded bg-white">
+            <img
+              src="WhatsApp Image 2026-12-25 at 6.19.51 PM.jpeg"
+              alt="In Water Photo"
+              onerror="this.onerror=null;this.src='https://placehold.co/240x160/dbeafe/1e3a5f?text=Water+Photo';"
+            />
+          </div>
+        </div>
+        <span class="absolute top-6 left-4 text-4xl text-[#2B5080] animate-float select-none">★</span>
+        <span class="absolute bottom-2 left-8 text-2xl select-none">🐰</span>
+        <span class="absolute bottom-6 right-4 text-3xl rotate-12 select-none">🍸</span>
+      </div>
+
+      <!-- Right: Title & Blushing Orange Kitten SVG Holding Blue Hydrangeas -->
+      <div class="w-full md:w-[54%] flex flex-col items-center justify-center relative z-10 text-center">
+        <h2 class="font-dancing text-4xl sm:text-6xl font-bold text-[#1E3A8A] mb-4">
+          Some flowers for you!!
+        </h2>
+        <div class="relative animate-bob select-none flex items-center justify-center">
+          <svg viewBox="0 0 220 200" class="w-56 h-52 sm:w-64 sm:h-60 drop-shadow-lg">
+            <!-- Kitten Ears -->
+            <polygon points="62,65 50,28 90,48" fill="#f59e0b"/>
+            <polygon points="150,65 162,28 122,48" fill="#f59e0b"/>
+            <!-- Kitten Head -->
+            <ellipse cx="106" cy="84" rx="46" ry="38" fill="#fbbf24"/>
+            <!-- Eyes -->
+            <circle cx="88" cy="80" r="6" fill="#1e293b"/>
+            <circle cx="124" cy="80" r="6" fill="#1e293b"/>
+            <circle cx="86" cy="78" r="2.2" fill="#fff"/>
+            <circle cx="122" cy="78" r="2.2" fill="#fff"/>
+            <!-- Blush cheeks -->
+            <ellipse cx="74" cy="92" rx="9" ry="5" fill="#fb7185" opacity="0.65"/>
+            <ellipse cx="138" cy="92" rx="9" ry="5" fill="#fb7185" opacity="0.65"/>
+            <!-- Nose & smile -->
+            <polygon points="106,88 101,93 111,93" fill="#fb7185"/>
+            <path d="M98,97 Q106,104 114,97" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Kitten Body -->
+            <ellipse cx="106" cy="144" rx="36" ry="38" fill="#f59e0b"/>
+            <ellipse cx="106" cy="148" rx="22" ry="26" fill="#fef3c7"/>
+            <!-- Red Heart -->
+            <path d="M68,136 C68,124 84,124 84,136 C84,148 68,158 68,162 C68,158 52,148 52,136 C52,124 68,124 68,136 Z" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+            <!-- Blue Hydrangea Bouquet -->
+            <polygon points="130,136 178,136 164,186 144,186" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="144" cy="126" r="14" fill="#60a5fa"/>
+            <circle cx="164" cy="126" r="14" fill="#93c5fd"/>
+            <circle cx="154" cy="112" r="15" fill="#3b82f6"/>
+            <circle cx="138" cy="114" r="11" fill="#bfdbfe"/>
+            <circle cx="172" cy="116" r="11" fill="#60a5fa"/>
+            <circle cx="154" cy="128" r="10" fill="#dbeafe"/>
+          </svg>
+        </div>
+        <p class="font-caveat text-2xl text-[#1E3A5F] mt-4 bg-white/80 px-4 py-1.5 rounded-full shadow-sm">
+          picked just for my love ❤️
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 9: GIFT 3 — OPEN TWO-PAGE SCRAPBOOK JOURNAL
+    ========================================================== -->
+    <section id="slide-gift3" class="slide bg-polka p-3 sm:p-6 flex items-center justify-center relative">
+      <div class="absolute top-0 left-0 w-36 h-36 bg-gingham gingham-corner-tl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-36 h-36 bg-gingham gingham-corner-br pointer-events-none"></div>
+
+      <button onclick="showSlide('slide-gifts')" class="absolute top-3 left-3 z-30 bg-white/90 hover:bg-white text-[#1E3A5F] font-fredoka text-xs sm:text-sm px-3.5 py-1.5 rounded-full shadow cursor-pointer">
+        ← Back to Gifts
+      </button>
+
+      <!-- Open Hardcover Notebook Spread -->
+      <div class="w-full max-w-4xl bg-white rounded-xl shadow-2xl border-[6px] border-[#4A5D4E] grid grid-cols-1 md:grid-cols-2 relative overflow-hidden min-h-[450px] mt-10 md:mt-0">
+        <!-- Center Fold Shadow -->
+        <div class="hidden md:block book-spine absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 pointer-events-none z-20"></div>
+
+        <!-- Gold Binder Clips (Left/Right) -->
+        <div class="hidden md:flex items-center justify-center absolute left-[-10px] top-1/2 -translate-y-1/2 w-7 h-12 bg-amber-300 border-2 border-amber-500 rounded shadow z-30 text-xs">📎</div>
+        <div class="hidden md:flex items-center justify-center absolute right-[-10px] top-1/2 -translate-y-1/2 w-7 h-12 bg-amber-300 border-2 border-amber-500 rounded shadow z-30 text-xs">📎</div>
+
+        <!-- Left Page -->
+        <div class="p-4 sm:p-6 relative bg-[#FDFCF7] flex flex-col gap-3 justify-between">
+          <div class="flex items-start justify-between gap-2">
+            <!-- Star/Scallop Blue Frame Photo 1 -->
+            <div class="w-28 h-28 rounded-2xl bg-[#2B5080] p-2 shadow-lg rotate-[-4deg] relative">
+              <div class="photo-slot w-full h-full rounded-xl bg-white">
+                <img
+                  src="mm.jpeg"
+                  alt="Mirror Selfie Photo"
+                  onerror="this.onerror=null;this.src='https://placehold.co/200x200/dbeafe/1e3a5f?text=mm.jpeg';"
+                />
+              </div>
+              <span class="absolute -top-3 -left-2 text-lg select-none">🧷</span>
+            </div>
+            <!-- Dotted Note Card -->
+            <div class="bg-blue-50 border-2 border-dotted border-blue-400 p-2.5 rounded shadow text-xs sm:text-sm font-dancing text-[#1E3A5F] rotate-[3deg] max-w-[175px]">
+              The world is a little brighter because you're in it.
+            </div>
+          </div>
+
+          <div class="flex items-center justify-around gap-2 my-1">
+            <!-- Purple Cutout Badge + Birthday Boy -->
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="bg-[#4F46E5] text-white font-fredoka text-xs sm:text-sm px-3 py-2 rounded-lg shadow -rotate-3 text-center leading-tight">
+                you are<br/>the main<br/>character
+              </div>
+              <span class="font-dancing text-lg font-bold text-slate-900 bg-white px-2 rounded shadow-sm rotate-2">Birthday Boy</span>
+            </div>
+
+            <!-- Blue Oval/Tamagotchi Frame Photo 2 -->
+            <div class="w-28 h-28 rounded-full bg-[#7BA0CE] p-2.5 shadow-lg border-4 border-[#5179A8] flex items-center justify-center relative">
+              <div class="photo-slot w-full h-full rounded-full bg-white">
+                <img
+                  src="WhatsApp Image 2026-12-25 at 8.43.12 PM.jpeg"
+                  alt="Outdoors White Shirt Photo"
+                  onerror="this.onerror=null;this.src='https://placehold.co/200x200/dbeafe/1e3a5f?text=Outdoors';"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Yellow Quote Box + Teddy -->
+          <div class="flex items-end gap-2">
+            <span class="text-4xl select-none">🧸</span>
+            <div class="flex-1 bg-[#FEF9C3] border-2 border-blue-300 rounded-xl p-2.5 text-center font-dancing text-sm sm:text-base text-[#1E3A5F] shadow">
+              You have a way of making ordinary moments feel special.
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Page -->
+        <div class="p-5 sm:p-6 relative bg-[#FDFCF7] border-t md:border-t-0 md:border-l border-slate-200 flex flex-col justify-between">
+          <div class="flex justify-between items-start text-3xl select-none">
+            <span>🪩</span>
+            <span class="text-blue-400 text-2xl">✿ ★ ✿</span>
+          </div>
+
+          <div class="bg-white/90 border-2 border-dashed border-blue-200 rounded-2xl p-4 my-2 relative">
+            <div class="font-dancing text-base sm:text-lg leading-relaxed text-[#1E3A5F] text-center whitespace-pre-line">
+Happy birthday to the man who makes my world brighter. I don't say it enough, but I'm endlessly grateful for your kindness, your strength, and the way you love me so effortlessly.
+
+Watching you grow, chase your dreams, and stay true to yourself inspires me every day. I hope this new year brings you success, peace, and all the joy you give so freely to others.
+
+Thank you for being exactly who you are. I love you more than words could ever capture — happy birthday, my love.
+            </div>
+          </div>
+
+          <div class="flex justify-between items-end select-none">
+            <span class="text-3xl">🐰</span>
+            <div class="w-16 h-16 animate-dance">
+              <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+                <polygon points="48,30 60,4 74,30" fill="#3b82f6" stroke="#fff" stroke-width="2"/>
+                <circle cx="60" cy="5" r="4" fill="#fbbf24"/>
+                <circle cx="38" cy="48" r="11" fill="#64748b"/>
+                <circle cx="82" cy="48" r="11" fill="#64748b"/>
+                <ellipse cx="60" cy="64" rx="28" ry="24" fill="#94a3b8"/>
+                <ellipse cx="49" cy="61" rx="9" ry="7" fill="#1e293b"/>
+                <ellipse cx="71" cy="61" rx="9" ry="7" fill="#1e293b"/>
+                <circle cx="49" cy="61" r="3" fill="#fff"/>
+                <circle cx="71" cy="61" r="3" fill="#fff"/>
+                <ellipse cx="60" cy="70" rx="5" ry="3.5" fill="#0f172a"/>
+                <ellipse cx="60" cy="98" rx="22" ry="18" fill="#64748b"/>
+                <ellipse cx="60" cy="100" rx="12" ry="12" fill="#e2e8f0"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const SLIDE_IDS = [
+      'slide-cover',
+      'slide-candles',
+      'slide-yay',
+      'slide-accept',
+      'slide-tryagain',
+      'slide-gifts',
+      'slide-gift1',
+      'slide-gift2',
+      'slide-gift3'
+    ];
+    let currentSlideIndex = 0;
+
+    function showSlide(slideId) {
+      const nextIdx = SLIDE_IDS.indexOf(slideId);
+      if (nextIdx === -1) return;
+
+      SLIDE_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      });
+
+      const target = document.getElementById(slideId);
+      if (target) target.classList.add('active');
+
+      currentSlideIndex = nextIdx;
+
+      if (slideId === 'slide-yay') {
+        launchConfetti();
+      }
+    }
+
+    // Blow out candles animation -> auto go to slide-yay
+    let candlesBlown = false;
+    function blowOutCandles() {
+      if (candlesBlown) return;
+      candlesBlown = true;
+
+      document.querySelectorAll('#interactive-cake .flame').forEach(f => f.classList.add('out'));
+      document.querySelectorAll('#interactive-cake .smoke-puff').forEach((s, i) => {
+        s.style.animationDelay = `${i * 0.08}s`;
+        s.classList.add('rising');
+      });
+
+      launchConfetti();
+      setTimeout(() => {
+        showSlide('slide-yay');
+        setTimeout(() => {
+          candlesBlown = false;
+          document.querySelectorAll('#interactive-cake .flame').forEach(f => f.classList.remove('out'));
+          document.querySelectorAll('#interactive-cake .smoke-puff').forEach(s => s.classList.remove('rising'));
+        }, 600);
+      }, 1100);
+    }
+
+    // Confetti Burst
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiRunning = false;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ['#60A5FA', '#FBBF24', '#F472B6', '#34D399', '#A78BFA', '#fdfbf2'];
+      for (let i = 0; i < 90; i++) {
+        confettiPieces.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 150,
+          w: 6 + Math.random() * 6,
+          h: 6 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI,
+          vrot: (Math.random() - 0.5) * 0.2
+        });
+      }
+      if (!confettiRunning) {
+        confettiRunning = true;
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiPieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      confettiPieces = confettiPieces.filter(p => p.y < canvas.height + 40);
+      if (confettiPieces.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        confettiRunning = false;
+      }
+    }
+  </script>
+</body>
+</html>
